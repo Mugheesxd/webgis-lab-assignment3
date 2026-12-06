@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>
+      Hazara Environmental Monitoring
+    </title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.6.1/ol.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">H+</span>
+        <div>
+          <b>Hazara Environmental Monitoring</b><small>REGIONAL WEATHER DASHBOARD</small>
+        </div>
+      </div>
+      <button id="refreshBtn">
+        ↻ Refresh data
+      </button>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <small>KHYBER PAKHTUNKHWA / PAKISTAN</small>
+          <h1>
+            Environmental <em>Monitoring</em>
+          </h1>
+          <p>
+            Explore current weather across the Hazara region.
+          </p>
+        </div>
+        <span id="status">Loading weather…</span>
+      </div>
+      <div class="layout">
+        <aside>
+          <small>MONITORING NETWORK</small>
+          <h2>
+            Locations <span>03</span>
+          </h2>
+          <p>
+            Select a city to explore its weather.
+          </p>
+          <div id="locationList">
+          </div>
+          <button id="reset">
+            ◎ Show all locations
+          </button>
+          <hr>
+          <small>TEMPERATURE LEGEND</small>
+          <p>
+            <i style="background:#3286ce"></i> Below 15°C
+          </p>
+          <p>
+            <i style="background:#19976c"></i> 15–25°C
+          </p>
+          <p>
+            <i style="background:#e88b39"></i> Above 25°C
+          </p>
+          <p class="sizekey">
+            <i></i><i></i><i></i> Cooler → Warmer
+          </p>
+          <p>
+            Circle size increases with temperature.
+          </p>
+        </aside>
+        <section class="map-panel">
+          <div class="map-head">
+            <div>
+              <small>SPATIAL OVERVIEW</small>
+              <h2>
+                Regional weather map
+              </h2>
+            </div>
+            <span>OpenLayers</span>
+          </div>
+          <div id="map">
+          </div>
+          <div class="map-foot">
+            Select a marker for details <span id="updatedAt">Waiting for data</span>
+          </div>
+        </section>
+      </div>
+      <section class="overview">
+        <small>CURRENT CONDITIONS</small>
+        <h2>
+          Weather overview
+        </h2>
+        <div id="weatherCards" class="cards">
+        </div>
+      </section>
+    </main>
+    <footer>
+      Hazara Environmental Monitoring <span>Weather: Open-Meteo · Map: OpenStreetMap</span>
+    </footer>
+    <div id="popup" class="ol-popup">
+      <button id="popupCloser" aria-label="Close popup">
+        ×
+      </button>
+      <div id="popupContent">
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/ol@10.6.1/dist/ol.js">
+    </script>
+    <script src="app.js">
+    </script>
+  </body>
+</html>
